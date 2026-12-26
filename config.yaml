@@ -1,0 +1,36 @@
+data:
+  raw_path: data/raw/creditcard.csv
+  processed_dir: data/processed
+  target: Class
+  drop_duplicates: true      # done before splitting, so copies cannot leak across sets
+
+split:                       # stratified; must add up to 1.0
+  train: 0.70
+  val: 0.15
+  test: 0.15
+  seed: 42
+
+model:
+  input_size: 30
+  hidden_sizes: [64, 32]
+  dropout: 0.3
+
+training:
+  batch_size: 1024
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  epochs: 50
+  patience: 7                # early stopping on validation PR-AUC
+  imbalance: pos_weight      # pos_weight or sampler (use one, not both)
+
+risk:                        # relative to the threshold chosen on validation data
+  medium_ratio: 0.5          # Medium: p >= 0.5 * threshold; High: p >= threshold
+
+mlflow:
+  experiment_name: FraudShield-AI
+  tracking_uri: sqlite:///mlflow.db
+
+paths:
+  model: models/best_model.pth
+  scaler: models/scaler.pkl
+  artifacts: artifacts
