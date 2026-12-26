@@ -34,5 +34,7 @@ def validate(df: pd.DataFrame, require_target: bool = True) -> pd.DataFrame:
 def load_dataset() -> pd.DataFrame:
     path = resolve(load_config()["data"]["raw_path"])
     if not path.exists():
+        path = path.with_name(path.name + ".gz")   # compressed copy used for deployment
+    if not path.exists():
         raise FileNotFoundError(f"Dataset not found. Put creditcard.csv here: {path}")
     return validate(pd.read_csv(path))

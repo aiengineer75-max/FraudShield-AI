@@ -1,0 +1,13 @@
+# Used by Streamlit Community Cloud only (CPU build of PyTorch)
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.16.0+cpu
+scikit-learn==1.10.0
+mlflow==3.19.0
+streamlit==1.69.0
+pandas>=2.3,<3
+plotly>=6,<7
+matplotlib
+seaborn
+PyYAML
+joblib
+jinja2

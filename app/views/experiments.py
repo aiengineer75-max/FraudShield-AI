@@ -30,10 +30,13 @@ def render():
     metric = st.selectbox("Compare runs by", sorted(c for c in keep if c.startswith("metrics.")))
     show(px.bar(runs.dropna(subset=[metric]), x="tags.mlflow.runName", y=metric), "Run comparison")
     run_id = st.selectbox("Artifacts of run", runs["run_id"])
-    client = MlflowClient()
-    files = [f.path for top in client.list_artifacts(run_id)
-             for f in (client.list_artifacts(run_id, top.path) if top.is_dir else [top])]
-    st.write(files or "This run has no artifacts.")
+    try:
+        client = MlflowClient()
+        files = [f.path for top in client.list_artifacts(run_id)
+                 for f in (client.list_artifacts(run_id, top.path) if top.is_dir else [top])]
+        st.write(files or "No artifact files are available for this run here.")
+    except Exception:
+        st.info("Artifact files are stored on the training computer and are not available here.")
 
     reports = resolve(load_config()["paths"]["artifacts"]) / "reports"
     if (reports / "best_params.json").exists():
