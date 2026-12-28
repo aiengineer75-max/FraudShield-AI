@@ -7,9 +7,14 @@ A PyTorch neural network that scores credit card transactions for fraud risk, tr
 tuned with Optuna and explored through a Streamlit dashboard. Predictions are risk assessments, not proof of fraud.
 
 ## Problem and objectives
-Fraud is very rare, so a model can be over 99% accurate while catching nothing. The goals are to find fraud with
-good precision and recall, give a probability and risk level, track experiments and present the results clearly.
-This is a **binary classification** task (0 = legitimate, 1 = fraud).
+- Address class imbalance, as fraud cases are rare and accuracy alone can be misleading.
+- Detect fraudulent messages with strong precision and recall.
+- Generate fraud probability scores and corresponding risk levels.
+- Track and document model experiments.
+- Present evaluation results clearly and effectively.
+- Implement a binary classification task:
+  - **0:** Legitimate
+  - **1:** Fraud
 
 ## Dataset
 [Kaggle credit card fraud](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud): 284,807 transactions,
